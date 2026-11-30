@@ -45,6 +45,11 @@ class Ball extends shape {
   update() {
     this.x += this.velX;
     this.y += this.velY;
+
+    if (this.x + this.size >=width && this.velX > 0){
+        this.x = width- this.size;
+        this.velX = -this.velX;
+    }
   }
 
   
