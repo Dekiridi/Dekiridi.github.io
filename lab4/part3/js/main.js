@@ -23,7 +23,7 @@ class shape {
     this.x = x;
     this.y = y;
     this.velX = velX;
-    this.vely = velY;
+    this.velY = velY;
  }
 }
 
@@ -34,6 +34,19 @@ class Ball extends shape {
     this.color = color;
     this.exists = true;
   }  
+
+  draw() {
+    ctx.beginPath();
+    ctx.fillStyle = this.color;
+    ctx.arc(this.x, this.y, this.size, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+
+  update() {
+    this.x += this.velX;
+    this.y += this.velY;
+  }
+
   
   collisionDetect() {
     for (const ball of balls) {
