@@ -34,17 +34,11 @@ class Ball extends shape {
     this.color = color;
     this.exists = true;
   }
-}
 
-class EvilCircle extends shape {
-  constructor(x, y) {
-    super(x, y, 20, 20);
-    this.color = "white";
-    this.size = 10;
-  }
 
   draw() {
     ctx.beginPath();
+    ctx.lineWidth = 3;
     ctx.fillStyle = this.color;
     ctx.arc(this.x, this.y, this.size, 0, 2 * Math.PI);
     ctx.fill();
@@ -84,5 +78,37 @@ class EvilCircle extends shape {
         }
       }
     }
+  }
+}
+
+class EvilCircle extends shape {
+  constructor(x, y) {
+    super(x, y, 20, 20);
+    this.color = "white";
+    this.size = 10;
+
+    window.addEventListener("keydown", (e) => {
+      switch (e.key) {
+        case "a":
+          this.x -= this.velX;
+          break;
+        case "d":
+          this.x += this.velX;
+          break;
+        case "w":
+          this.y -= this.velY;
+          break;
+        case "s":
+          this.y += this.velY;
+          break;
+      }
+    });
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = this.color;
+    ctx.arc(this.x, this.y, this.size, 0, 2 * Math.PI);
+    ctx.stroke();
   }
 }
