@@ -18,20 +18,20 @@ function randomRGB() {
   return `rgb(${random(0, 255)},${random(0, 255)},${random(0, 255)})`;
 }
 
-class shape {
-  constructor(x, y, velX, velY) {
+class Ball {
+  constructor(x, y, velX, velY, color, size) {
     this.x = x;
     this.y = y;
     this.velX = velX;
     this.velY = velY;
- }
+    this.color = color;
+    this.size = size;
+  }
 }
 
-class Ball extends shape {
-  constructor(x, y, velX, velY, size, color){
-    super(x, y, velX,  velY);
-    this.size = size;
-    this.color = color;
+class Ball extends Ball {
+  constructor(x, y, velX, velY, color, size){
+    super(x, y, velX,  velY, color, size);
     this.exists = true;
   }
 
@@ -81,9 +81,9 @@ class Ball extends shape {
   }
 }
 
-class EvilCircle extends shape {
+class EvilCircle extends Ball {
   constructor(x, y) {
-    super(x, y, 20, 20);
+    super(x, y, 20, 20, "white", 10);
     this.color = "white";
     this.size = 10;
 
@@ -111,4 +111,39 @@ class EvilCircle extends shape {
     ctx.arc(this.x, this.y, this.size, 0, 2 * Math.PI);
     ctx.stroke();
   }
+
+    checkBounds() {
+    if ((this.x + this.size) >= width) {
+      this.x -= this.size;
+    }
+
+    if ((this.x - this.size) <= 0) {
+      this.x += this.size;
+    }
+
+    if ((this.y + this.size) >= height) {
+      this.y -= this.size;
+    }
+
+    if ((this.y - this.size) <= 0) {
+      this.y += this.size;
+    }
+  }
+}
+const balls = [];
+
+while (balls.length < 25) {
+  const size = random(10, 20);
+  const ball = new Ball(
+    // ball position always drawn at least one ball width
+    // away from the edge of the canvas, to avoid drawing errors
+    random(0 + size, width - size),
+    random(0 + size, height - size),
+    random(-7, 7),
+    random(-7, 7),
+    randomRGB(),
+    size,
+  );
+
+  balls.push(ball);
 }
