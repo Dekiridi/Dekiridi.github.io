@@ -26,19 +26,11 @@ class Ball {
     this.velY = velY;
     this.color = color;
     this.size = size;
-  }
-}
-
-class Ball extends Ball {
-  constructor(x, y, velX, velY, color, size){
-    super(x, y, velX,  velY, color, size);
     this.exists = true;
   }
 
-
   draw() {
     ctx.beginPath();
-    ctx.lineWidth = 3;
     ctx.fillStyle = this.color;
     ctx.arc(this.x, this.y, this.size, 0, 2 * Math.PI);
     ctx.fill();
@@ -147,3 +139,18 @@ while (balls.length < 25) {
 
   balls.push(ball);
 }
+
+function loop() {
+  ctx.fillStyle = "rgba(0, 0, 0, 0.25)";
+  ctx.fillRect(0, 0, width, height);
+
+  for (const ball of balls) {
+    ball.draw();
+    ball.update();
+    ball.collisionDetect();
+  }
+
+  requestAnimationFrame(loop);
+}
+
+loop();
