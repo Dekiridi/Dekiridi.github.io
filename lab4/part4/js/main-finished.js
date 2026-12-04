@@ -35,11 +35,6 @@ class Ball extends Shape {
     super(x, y, velX, velY, color, size);
   }
 
-  exists() {
-    boolean = true;
-    return boolean;
-  }
-
   draw() {
     ctx.beginPath();
     ctx.fillStyle = this.color;
