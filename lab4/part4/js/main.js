@@ -2,6 +2,7 @@
 
 const canvas = document.querySelector("canvas");
 const ctx = canvas.getContext("2d");
+const countElement = document.querySelector("p");
 
 const width = (canvas.width = window.innerWidth);
 const height = (canvas.height = window.innerHeight);
@@ -78,7 +79,7 @@ class Ball extends Shape {
   }
 }
 
-class EvilCircle extends Ball {
+class EvilCircle extends Shape {
   constructor(x, y) {
     super(x, y, 20, 20, "white", 10);
     this.color = "white";
@@ -126,11 +127,26 @@ class EvilCircle extends Ball {
       this.y += this.size;
     }
   }
+  collisionDetect() {
+    for (const ball of balls) {
+      if (ball.exists) {
+        const dx = this.x - ball.x;
+        const dy = this.y - ball.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance < this.size + ball.size) {
+          ball.exists = false;
+          return true;
+        }
+      }
+    }
+  }
 }
 const balls = [];
-
+const evilCircle = new EvilCircle(100, 100);
+let ballCount = 0;
 while (balls.length < 25) {
-  const size = random(10, 20);
+  const size = random(10, 40);
   const ball = new Ball(
     // ball position always drawn at least one ball width
     // away from the edge of the canvas, to avoid drawing errors
@@ -143,6 +159,7 @@ while (balls.length < 25) {
   );
 
   balls.push(ball);
+  ballCount++;
 }
 
 function loop() {
@@ -150,10 +167,18 @@ function loop() {
   ctx.fillRect(0, 0, width, height);
 
   for (const ball of balls) {
-    ball.draw();
-    ball.update();
-    ball.collisionDetect();
+    if(ball.exists) {
+      ball.draw();
+      ball.update();
+      ball.collisionDetect();
+    }
   }
+  evilCircle.draw();
+  evilCircle.checkBounds();
+  if(evilCircle.collisionDetect()) {
+    ballCount--;
+  }
+  countElement.textContent = `Ball count: ${ballCount}`;
 
   requestAnimationFrame(loop);
 }
