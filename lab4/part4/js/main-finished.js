@@ -68,7 +68,6 @@ class Ball extends Shape {
     this.y += this.velY;
   }
 
-  
   collisionDetect() {
     for (const ball of balls) {
       if (!(this === ball) && ball.exists) {
@@ -78,6 +77,7 @@ class Ball extends Shape {
 
         if (distance < this.size + ball.size) {
           ball.color = this.color = randomRGB();
+        }
       }
     }
   }
