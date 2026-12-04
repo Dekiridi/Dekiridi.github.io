@@ -35,6 +35,11 @@ class Ball extends Shape {
     super(x, y, velX, velY, color, size);
   }
 
+  exists() {
+    boolean = true;
+    return boolean;
+  }
+
   draw() {
     ctx.beginPath();
     ctx.fillStyle = this.color;
@@ -73,7 +78,6 @@ class Ball extends Shape {
 
         if (distance < this.size + ball.size) {
           ball.color = this.color = randomRGB();
-        }
       }
     }
   }
