@@ -212,6 +212,7 @@ audio {
 .show-hide {
   text-align: center;
   width: 150px;
+  font-family: 'Open Sans Condensed', sans-serif;
 }
 
 .comment-form input, .comment-form label, .show-hide {
